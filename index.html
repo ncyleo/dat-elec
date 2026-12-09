@@ -185,6 +185,33 @@ sub, .sub { font-size: .75em; }
 .teach-card .tc-fb.bad { color: #dc2626; }
 .teach-note { font-size: .72rem; color: #64748b; margin: .15rem 0 .4rem; }
 
+/* —— 課題額外教學（例如第 15 課摩爾定律） —— */
+.lesson-teach { margin: .45rem 0 .85rem; }
+.lesson-teach > h3 { margin-top: .15rem; }
+.lt-law {
+  margin: 0 0 .45rem; font-weight: 800; font-size: .9rem; line-height: 1.55;
+  background: #eff6ff; border-radius: 8px; padding: .5rem .7rem;
+  border-left: 4px solid var(--primary);
+}
+.lt-part { margin: .35rem 0 .15rem; }
+.lt-part h4 { margin: .45rem 0 .2rem; font-size: .88rem; color: #1e3a8a; }
+.lt-prompt, .lt-think { margin: .15rem 0 .35rem; font-size: .86rem; line-height: 1.55; }
+.lt-steps { margin: .1rem 0 .4rem; padding-left: 1.25rem; font-size: .86rem; line-height: 1.55; }
+.lt-jump { margin: .35rem 0 .1rem; }
+.lesson-teach-fold {
+  border: 2px solid #3b82f6; border-radius: 12px; background: #fff;
+  padding: .55rem .7rem .65rem; margin: 0 0 .85rem;
+  box-shadow: 0 2px 8px rgba(29,78,216,.08);
+}
+.lesson-teach-fold > summary {
+  cursor: pointer; font-weight: 800; color: #1e40af; font-size: .92rem; line-height: 1.45;
+}
+.lesson-teach-fold .lesson-teach { margin-bottom: .1rem; }
+.lt-flash { outline: 3px solid #fbbf24; border-radius: 8px; }
+@media (max-width: 960px) {
+  body.level-has-teach .panel.right { max-height: min(70vh, 640px); }
+}
+
 /* —— 撳圖放大 lightbox —— */
 .fig img, .fig-sm img, .fig-def img, .fig-row img {
   cursor: zoom-in;

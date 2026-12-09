@@ -1,5 +1,9 @@
 # CHANGELOG · 電學三欄
 
+## 2026-12-09 · 第 15 課額外教學：摩爾定律
+- 電晶體作開關／驅動（`transistor`）右欄同中欄頂部加「教學：摩爾定律」：原題 11(a) 逐步思路同答案。
+- 原有開關概念同 8 題練習未改。`questions.json` 同 `app.js` 內嵌 BANK 一齊更新。
+
 ## 2026-10-23 · 去裁圖信用、改校本自製
 - 頁腳／`noteZh`／`uiNoteZh`／零件 tips：改為「校本自製示意圖 · DAT」，唔再提及外來教材來源。
 - `questions.json` 同 `app.js` 內嵌 BANK：舊裁圖路徑全部改指根目錄自畫／教學卡（`card_*`、`color_code_chart.png`、`formula_card.png`、`step_solve.png`、`led_power.png`、分壓／分流／串並聯／AC·DC 等）。
