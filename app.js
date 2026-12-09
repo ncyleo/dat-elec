@@ -12091,6 +12091,12 @@ const BANK = {
               "thinkZh": "舉一項就得，唔使寫晒。",
               "answerZh": "二極管、電容器或電阻器（一項即可）。"
             }
+          ],
+          "refs": [
+            {
+              "labelZh": "參考：均一教育平台｜4-5 一起來認識摩爾定律",
+              "href": "https://www.junyiacademy.org/video/cMvODeUWT70?parent-topic-id=semiconductor-unit4"
+            }
           ]
         }
       ],
@@ -13427,6 +13433,11 @@ function buildTeachingsHtml(level, opts) {
     if (opts.jumpTo) {
       html += '<p class="lt-jump"><button type="button" class="btn" data-show-teach="' + escapeHtml(opts.jumpTo) + '">喺右欄睇呢段</button></p>';
     }
+    (b.refs || []).forEach(r => {
+      if (!r || !r.href) return;
+      html += '<p class="lt-ref"><a href="' + escapeHtml(r.href) + '" target="_blank" rel="noopener">' +
+        escapeHtml(r.labelZh || r.href) + '</a></p>';
+    });
     html += '</section>';
     return html;
   }).join('');
