@@ -12054,6 +12054,46 @@ const BANK = {
       "kind": "lesson",
       "conceptZh": "晶體管（電晶體）係半導體器件，常用作放大器或電動開關。\n中四深度：NPN 可當電子開關——基極（B）控制、集極（C）接負載、發射極（E）常接地。\n用細小基極電流控制集極較大電流，適合驅動 LED、繼電器、細摩打。\n開關模式：截止≈開路、飽和導通≈近似短路。\n可用 Ib≈{{frac:Ic|β}} 粗估。\n今關唔做套件步驟、唔深入偏壓放大器。",
       "demoZh": "例：單片機腳 → 基極電阻 → 基極；LED＋限流在集極到 Vcc；發射極接地。",
+      "teachings": [
+        {
+          "id": "moore",
+          "titleZh": "教學：摩爾定律",
+          "lawZh": "摩爾定律：一塊晶片上的晶體管數量每 18 個月增加一倍。",
+          "introZh": "呢段係第 15 課嘅額外教學，開關概念同下面 8 題練習照舊。晶體管係集成電路嘅重要部分。先睇定律同原題，再逐步寫思路，最後先對答案。唔使作答，亦唔計分。",
+          "examLabelZh": "例題（原題）",
+          "examZh": "11. (a) 晶體管是構成集成電路的重要部分，集成電路中的晶體管數量與日俱增，當中摩爾定律指出「一塊晶片上的晶體管數量每 18 個月增加一倍」。",
+          "parts": [
+            {
+              "label": "(i)",
+              "promptZh": "如 2017 年初出產的某集成電路內有約 2 億粒晶體管，根據摩爾定律，估算 3 年後同一系列的集成電路內晶體管的數量。 (1 分)",
+              "thinkZh": "先把年換成月，再計會倍增幾多次；每次乘 2。",
+              "steps": [
+                "3 年 = 3 × 12 = 36 個月",
+                "倍增次數 = 36 ÷ 18 = 2 次",
+                "每次 ×2，兩次就 ×4"
+              ],
+              "answerZh": "2 億 × 2² = 2 億 × 4 = 8 億粒晶體管"
+            },
+            {
+              "label": "(ii)",
+              "promptZh": "根據現時集成電路的發展趨勢，寫出兩個可能發生的現象。 (2 分)",
+              "thinkZh": "跟設應科單元四微型化課本，任寫兩項。",
+              "bullets": [
+                "電子產品的微型化",
+                "相同的晶片功能，但更強的能力（例如更快、多核心）",
+                "集合更多功能的集成電路"
+              ],
+              "answerZh": "任寫上面兩項。"
+            },
+            {
+              "label": "(iii)",
+              "promptZh": "除晶體管外，舉出一項集成電路內常有的電子零件。 (1 分)",
+              "thinkZh": "舉一項就得，唔使寫晒。",
+              "answerZh": "二極管、電容器或電阻器（一項即可）。"
+            }
+          ]
+        }
+      ],
       "figure": "assets/card_transistor.png",
       "extraFigures": [
         "assets/transistor_switch.png"
@@ -13212,6 +13252,11 @@ function selectLevel(id) {
   state.hintStep = 0;
   state.answered = false;
   miniDrill = null; // new level → fresh independent mini card
+  const nextLevel = getLevel(id);
+  if (nextLevel && nextLevel.teachings && nextLevel.teachings.length) {
+    lessonTeachOpen = true;
+    lessonTeachPinTop = true;
+  }
   materializeLevel(getLevel(id));
   saveState(state);
   renderAll();
@@ -13220,6 +13265,8 @@ function selectLevel(id) {
 
 /* —— 歐姆互動教學卡（獨立 mini 練習，唔偷中欄答案） —— */
 let miniDrill = null; // { kind, given, answer, unit, unknown, formulaHtml, titleZh, exampleZh }
+let lessonTeachOpen = true; // 第 15 課等額外教學：中欄摺疊狀態，換題唔好彈返開
+let lessonTeachPinTop = true; // 剛入有教學嘅課時，中欄停喺教學，唔好被答案格捲走
 
 function ohmKindForLevel(levelId) {
   if (!levelId) return null;
@@ -13347,6 +13394,58 @@ function teachCardHtml(levelId) {
     '<div class="demo">' + toParagraphsHtml(d.exampleZh) + '</div>';
 }
 
+function buildTeachingsHtml(level, opts) {
+  opts = opts || {};
+  const blocks = (level && level.teachings) || [];
+  if (!blocks.length) return '';
+  const idPrefix = opts.idPrefix || 'teach';
+  const showTitle = opts.showTitle !== false;
+  return blocks.map(b => {
+    const id = idPrefix + '-' + (b.id || 'block');
+    let html = '<section class="lesson-teach" id="' + escapeHtml(id) + '">';
+    if (showTitle) html += '<h3>' + escapeHtml(b.titleZh || '教學') + '</h3>';
+    if (b.lawZh) html += '<p class="lt-law">' + formatMathHtml(b.lawZh) + '</p>';
+    if (b.introZh) html += '<div class="concept">' + toParagraphsHtml(b.introZh) + '</div>';
+    if (b.examZh) {
+      html += '<div class="hint-card"><div class="hint-lab">' + escapeHtml(b.examLabelZh || '例題') + '</div>' +
+        toParagraphsHtml(b.examZh) + '</div>';
+    }
+    (b.parts || []).forEach(p => {
+      html += '<div class="lt-part">';
+      html += '<h4>' + escapeHtml(p.label || '') + '</h4>';
+      if (p.promptZh) html += '<p class="lt-prompt">' + formatMathHtml(p.promptZh) + '</p>';
+      if (p.thinkZh) html += '<p class="lt-think"><strong>先思路：</strong>' + formatMathHtml(p.thinkZh) + '</p>';
+      if (p.steps && p.steps.length) {
+        html += '<ol class="lt-steps">' + p.steps.map(s => '<li>' + formatMathHtml(s) + '</li>').join('') + '</ol>';
+      }
+      if (p.bullets && p.bullets.length) {
+        html += '<ul class="lt-steps">' + p.bullets.map(s => '<li>' + formatMathHtml(s) + '</li>').join('') + '</ul>';
+      }
+      if (p.answerZh) html += '<div class="demo"><p><strong>答案：</strong>' + formatMathHtml(p.answerZh) + '</p></div>';
+      html += '</div>';
+    });
+    if (opts.jumpTo) {
+      html += '<p class="lt-jump"><button type="button" class="btn" data-show-teach="' + escapeHtml(opts.jumpTo) + '">喺右欄睇呢段</button></p>';
+    }
+    html += '</section>';
+    return html;
+  }).join('');
+}
+
+function practiceTeachFoldHtml(level) {
+  const blocks = (level && level.teachings) || [];
+  if (!blocks.length) return '';
+  const title = (blocks[0] && blocks[0].titleZh) || '教學';
+  const inner = buildTeachingsHtml(level, {
+    idPrefix: 'practice-teach',
+    showTitle: false,
+    jumpTo: 'support-teach-' + (blocks[0].id || 'block')
+  });
+  return '<details class="lesson-teach-fold"' + (lessonTeachOpen ? ' open' : '') + '>' +
+    '<summary>' + escapeHtml(title) + ' · 撳開睇／收起（例題步驟同答案，唔計分；下面練習照舊）</summary>' +
+    inner + '</details>';
+}
+
 function buildSupportHtml(level, q) {
   if (!level) {
     return '<p class="muted">左邊揀一個課題開始。</p>';
@@ -13354,6 +13453,9 @@ function buildSupportHtml(level, q) {
   const support = (BANK.supportByLevel && BANK.supportByLevel[level.levelId]) || { defs: [], tips: [] };
   let html = '';
   html += '<h3>課題說明</h3><div class="concept">' + toParagraphsHtml(level.conceptZh || '') + '</div>';
+  if (level.teachings && level.teachings.length) {
+    html += buildTeachingsHtml(level, { idPrefix: 'support-teach', showTitle: true });
+  }
   if (level.figure) {
     html += '<figure class="fig fig-sm"><img src="' + escapeHtml(level.figure) + '" alt=""><span class="fig-zoom-hint">撳圖放大</span></figure>';
   }
@@ -13469,6 +13571,7 @@ function givenLine(q) {
 
 function renderPractice() {
   const L = getLevel(state.levelId);
+  document.body.classList.toggle('level-has-teach', !!(L && L.teachings && L.teachings.length));
   const mid = $('practiceBody');
   if (!L) {
     mid.innerHTML = '<div class="welcome"><h2>' + escapeHtml(BANK.titleZh || '電學自學') + '</h2>' +
@@ -13509,6 +13612,7 @@ function renderPractice() {
   }
   mid.innerHTML =
     '<div class="q-meta">第 ' + (state.qIndex + 1) + ' / ' + qs.length + ' 題 · ' + escapeHtml(L.titleZh) + '</div>' +
+    practiceTeachFoldHtml(L) +
     '<h2 class="stem">' + formatMathHtml(q.stemZh) + '</h2>' +
     givenLine(q) + fig + answerHtml +
     '<div class="btn-row">' +
@@ -13521,16 +13625,21 @@ function renderPractice() {
   $('btnHint').onclick = () => { state.hintStep = Math.min(state.hintStep + 1, 3); saveState(state); renderSupport(L, q); };
   $('btnNext').onclick = () => goNext(qs);
   $('btnPrev').onclick = () => goPrev();
+  const pinTeach = lessonTeachPinTop && lessonTeachOpen && L.teachings && L.teachings.length;
   if (q.multi && q.multi.length) {
     const first = $('ans-' + q.multi[0].key);
-    if (first) first.focus();
+    if (first) first.focus({ preventScroll: !!pinTeach });
     q.multi.forEach(p => {
       const el = $('ans-' + p.key);
       if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') onCheck(q, L, qs); });
     });
   } else {
-    $('ansInput').focus();
+    $('ansInput').focus({ preventScroll: !!pinTeach });
     $('ansInput').addEventListener('keydown', e => { if (e.key === 'Enter') onCheck(q, L, qs); });
+  }
+  if (pinTeach) {
+    mid.scrollTop = 0;
+    lessonTeachPinTop = false;
   }
   renderSupport(L, q);
 }
@@ -13614,6 +13723,20 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     const t = e.target;
     if (!t) return;
+    if (t.closest && t.closest('[data-show-teach]')) {
+      const id = t.closest('[data-show-teach]').getAttribute('data-show-teach');
+      state.panels.right = true;
+      saveState(state);
+      renderPanels();
+      const el = id ? document.getElementById(id) : null;
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.classList.add('lt-flash');
+        setTimeout(() => el.classList.remove('lt-flash'), 1600);
+      }
+      e.preventDefault();
+      return;
+    }
     if (t.closest && t.closest('[data-mini-check]')) {
       onMiniCheck(t.closest('.teach-card') || document);
       e.preventDefault();
@@ -13646,6 +13769,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   if ($('btnCloseLightbox')) $('btnCloseLightbox').onclick = () => closeLightbox();
+  document.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (d && d.classList && d.classList.contains('lesson-teach-fold')) lessonTeachOpen = !!d.open;
+  }, true);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeLightbox();
