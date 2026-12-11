@@ -1,7 +1,7 @@
 {
   "version": 3,
   "subject": "DAT-electricity",
-  "titleZh": "電學自學：基本概念・零件・歐姆・功率・分壓・AC／電晶體",
+  "titleZh": "電學自學：基本概念・零件・歐姆・功率・分壓・AC／電晶體・IC／MCU",
   "levels": [
     {
       "levelId": "ohm-intro",
@@ -12326,6 +12326,1029 @@
       "unlockStars": 0,
       "questions": [],
       "locked": true
+    },
+    {
+      "levelId": "ic",
+      "titleZh": "集成電路 IC",
+      "order": 17,
+      "kind": "lesson",
+      "conceptZh": "集成電路（IC，俗稱晶片）係將好多微型電子元件，例如電阻器、晶體管、電容器，一齊做喺同一塊細小矽晶片上面。\n唔使逐粒零件焊上大電路板，成個電路已經縮埋喺一粒晶片入面。\n用 IC 嘅主要好處有三項：更細、更平、更可靠。\n更細：同一功能唔使佔成大塊板。\n更平：大量生產，成本低過逐粒零件再逐條線駁。\n更可靠：外部接線少咗，鬆脫同焊錯嘅機會都少咗。\n常見類型要識分。\n邏輯門 IC（例如 74 系列）做 AND、OR、NOT 等邏輯運算。\n運算放大器（例如 741）用來放大訊號。\n計時器 IC（例如 555）可用來計時、產生脈衝、做振盪。\n可編程 IC 嘅功能唔係出廠寫死，可以寫程序話俾佢知做咩；微控制器就係最重要嘅一種。",
+      "demoZh": "例：要做邏輯判斷，搵 74 系列；要放大訊號，搵 741；要計時或出脈衝，搵 555。\n呢三類功能大致固定。\n若果想改洗衣程序或者改燈號秒數，就用可編程 IC，而唔係重焊成塊板。",
+      "figure": "assets/card_ic.png",
+      "extraFigures": [
+        "assets/ic_discrete_vs_chip.png",
+        "assets/ic_types.png"
+      ],
+      "unlockStars": 0,
+      "questions": [
+        {
+          "id": "ic-01",
+          "topic": "ic",
+          "stemZh": "集成電路（IC，俗稱晶片）係將好多微型電子元件一齊做喺邊度？（答：同一塊矽晶片）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "同一塊矽晶片",
+          "tolerance": 0.01,
+          "formulaHint": "引導：IC 唔係將獨立零件逐粒焊上大板。成個電路縮喺邊種材料上面？",
+          "stepHint": "引導：課堂叫佢做晶片。材料係矽，定係一塊普通電路板？",
+          "fullSolutionZh": "集成電路係將電阻器、晶體管、電容器等微型元件，一齊做喺同一塊細小矽晶片上面。",
+          "wrongTags": [
+            "ic"
+          ],
+          "figure": "assets/card_ic.png",
+          "answerType": "text",
+          "accepted": [
+            "同一塊矽晶片",
+            "矽晶片",
+            "一塊矽晶片",
+            "矽片",
+            "硅晶片",
+            "同一塊硅晶片",
+            "微型矽晶片",
+            "silicon chip",
+            "同一塊晶片"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ic-02",
+          "topic": "ic",
+          "stemZh": "用集成電路代替逐粒零件焊接，三項主要好處請依序答：更細、更平（成本更低）、更可靠。（答：細,平,可靠）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "細,平,可靠",
+          "tolerance": 0.01,
+          "formulaHint": "引導：體積、成本、外部接線，各對應邊項好處？",
+          "stepHint": "引導：接線少咗，唔單止平，可靠程度會點？",
+          "fullSolutionZh": "三項好處係更細、更平（成本更低）、更可靠。更可靠係因為外部接線少咗，鬆脫同焊錯嘅機會少咗。",
+          "wrongTags": [
+            "ic"
+          ],
+          "figure": "assets/ic_discrete_vs_chip.png",
+          "answerType": "text",
+          "accepted": [
+            "細,平,可靠",
+            "細、平、可靠",
+            "細，平，可靠",
+            "更細,更平,更可靠",
+            "更細、更平、更可靠",
+            "更細，更平，更可靠",
+            "小,平,可靠",
+            "小、平、可靠",
+            "更小,更平,更可靠",
+            "更小、更平、更可靠",
+            "細,便宜,可靠",
+            "更細,更便宜,更可靠",
+            "更小,更便宜,更可靠",
+            "更小、更便宜、更可靠",
+            "小,便宜,可靠",
+            "更細、更便宜、更可靠",
+            "體積細,成本低,可靠",
+            "更細,成本低,更可靠",
+            "細,成本低,可靠"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ic-03",
+          "topic": "ic",
+          "stemZh": "74 系列 IC 主要做邊類工作？（答：邏輯門）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "邏輯門",
+          "tolerance": 0.01,
+          "formulaHint": "引導：AND、OR、NOT 屬於邊類 IC，而唔係放大器？",
+          "stepHint": "引導：74 系列係數碼電路入面好基本嘅單元。",
+          "fullSolutionZh": "74 系列係邏輯門 IC，用來做 AND、OR、NOT 等邏輯運算。",
+          "wrongTags": [
+            "ic"
+          ],
+          "figure": "assets/ic_types.png",
+          "answerType": "text",
+          "accepted": [
+            "邏輯門",
+            "邏輯閘",
+            "邏輯",
+            "logic gate",
+            "logic gates",
+            "數碼邏輯",
+            "邏輯運算"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ic-04",
+          "topic": "ic",
+          "stemZh": "741 呢粒常見 IC，通常係邊一類？（答：運算放大器）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "運算放大器",
+          "tolerance": 0.01,
+          "formulaHint": "引導：741 唔係計時器。佢同放大訊號有關。",
+          "stepHint": "引導：英文縮寫係 op-amp。",
+          "fullSolutionZh": "741 係常見嘅運算放大器（op-amp），用來放大訊號。",
+          "wrongTags": [
+            "ic"
+          ],
+          "figure": "assets/ic_types.png",
+          "answerType": "text",
+          "accepted": [
+            "運算放大器",
+            "運放",
+            "op-amp",
+            "opamp",
+            "op amp",
+            "Op-amp",
+            "放大器"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ic-05",
+          "topic": "ic",
+          "stemZh": "555 呢粒 IC 最常見可以用來做咩？（答其中一個：計時／脈衝／振盪）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "計時",
+          "tolerance": 0.01,
+          "formulaHint": "引導：555 唔係邏輯門系列，亦唔係 741 那種放大器。",
+          "stepHint": "引導：課堂叫佢做計時器 IC，亦可以出脈衝或者做振盪。",
+          "fullSolutionZh": "555 係計時器 IC，可以用來計時、產生脈衝、做振盪。答其中一個即可。",
+          "wrongTags": [
+            "ic"
+          ],
+          "figure": "assets/ic_types.png",
+          "answerType": "text",
+          "accepted": [
+            "計時",
+            "計時器",
+            "定時",
+            "定時器",
+            "脈衝",
+            "振盪",
+            "振蕩",
+            "振盪器",
+            "timer",
+            "Timer",
+            "555計時器"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ic-06",
+          "topic": "ic",
+          "stemZh": "功能可以由程序更改、唔係出廠寫死嘅 IC，叫咩？微控制器屬於呢一類定係固定功能？（答：可編程 IC）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "可編程 IC",
+          "tolerance": 0.01,
+          "formulaHint": "引導：74、741、555 功能大致固定。MCU 係邊一類？",
+          "stepHint": "引導：可以寫程序話俾晶片知做咩，就唔係出廠寫死。",
+          "fullSolutionZh": "呢類叫可編程 IC。微控制器就係最重要嘅一種：功能由程序決定，唔係出廠固定。",
+          "wrongTags": [
+            "ic"
+          ],
+          "figure": "assets/ic_types.png",
+          "answerType": "text",
+          "accepted": [
+            "可編程 IC",
+            "可編程",
+            "可程式 IC",
+            "可程式",
+            "可編程集成電路",
+            "programmable",
+            "Programmable IC",
+            "可編程晶片"
+          ],
+          "acceptMode": "exact"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "levelId": "mcu",
+      "titleZh": "微控制器 MCU",
+      "order": 18,
+      "kind": "lesson",
+      "conceptZh": "微控制器（MCU）係一粒可編程集成電路，等於將一部細電腦做喺同一塊晶片上面。\n佢專門做嵌入式系統嘅腦：件產品入面有電腦，但唔係用來做文書或者上網嘅通用電腦。\n微波爐、洗衣機、冷氣機、電視、火警鐘都係嵌入式系統，由微控制器跟程序控制。\n一粒簡單 MCU 將運作要用嘅核心放喺同一塊晶片：CPU、ROM、RAM、I/O 埠。\n中央處理器（CPU）由記憶體讀取指令、做計算、跟程序做決定。\n只讀記憶體（ROM）長期儲存程序，熄機都仲在。\n隨機存取記憶體（RAM）暫存運算中嘅數據，熄機就冇晒。\nROM 同 RAM 都係記憶體，分別在斷電之後數據仲留唔留。\n輸入／輸出（I/O）埠係晶片上嘅實體腳位：接收感應器訊號，同埋發訊號去控制 LED、摩打、蜂鳴器。",
+      "demoZh": "例：洗衣機入面嘅 MCU。\nROM 儲住浸、洗、過水、脫水嘅程序，熄機都唔會消失。\nRAM 暫記而家去到邊一步；斷電之後呢啲臨時數據會失去。\nCPU 逐句讀程序再做決定。\nI/O 埠讀水位同門開關，再驅動摩打同入水閥。",
+      "figure": "assets/mcu_core.png",
+      "extraFigures": [
+        "assets/mcu_embedded.png",
+        "assets/mcu_memory.png"
+      ],
+      "unlockStars": 0,
+      "questions": [
+        {
+          "id": "mcu-01",
+          "topic": "mcu",
+          "stemZh": "微控制器（MCU）係一粒可編程 IC。用一句講，佢等於將咩做喺同一塊晶片上面？（答：一部電腦）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "一部電腦",
+          "tolerance": 0.01,
+          "formulaHint": "引導：MCU 唔係淨係一粒邏輯門。佢內置邊類機器嘅核心？",
+          "stepHint": "引導：課堂叫佢做「晶片上的電腦」，用嚟控制嵌入式系統。",
+          "fullSolutionZh": "微控制器等於將一部細電腦做喺同一塊晶片上面，用嚟控制嵌入式系統。",
+          "wrongTags": [
+            "mcu"
+          ],
+          "figure": "assets/mcu_core.png",
+          "answerType": "text",
+          "accepted": [
+            "一部電腦",
+            "電腦",
+            "細電腦",
+            "一部細電腦",
+            "晶片上的電腦",
+            "晶片上嘅電腦",
+            "迷你電腦",
+            "微型電腦",
+            "單晶片電腦"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "mcu-02",
+          "topic": "mcu",
+          "stemZh": "洗衣機、微波爐由內置電腦控制，但唔係用來做文書或上網。呢類產品叫咩系統？（答：嵌入式系統）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "嵌入式系統",
+          "tolerance": 0.01,
+          "formulaHint": "引導：件產品入面有電腦，但唔係一部通用電腦。",
+          "stepHint": "引導：MCU 就係呢類系統嘅腦。火警鐘都係例子。",
+          "fullSolutionZh": "呢類叫嵌入式系統。微波爐、洗衣機、冷氣機、電視、火警鐘都係例子，由微控制器控制。",
+          "wrongTags": [
+            "mcu"
+          ],
+          "figure": "assets/mcu_embedded.png",
+          "answerType": "text",
+          "accepted": [
+            "嵌入式系統",
+            "嵌入式",
+            "embedded system",
+            "embedded",
+            "內嵌式系統"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "mcu-03",
+          "topic": "mcu",
+          "stemZh": "簡單微控制器嘅四個核心部分，請依序答：CPU、ROM、RAM、I/O 埠。（答：CPU,ROM,RAM,I/O）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "CPU,ROM,RAM,I/O",
+          "tolerance": 0.01,
+          "formulaHint": "引導：邊個負責想，邊兩種係記憶體，邊個係同外界接觸嘅腳位？",
+          "stepHint": "引導：次序係處理器、長期記憶、臨時記憶、輸入輸出埠。",
+          "fullSolutionZh": "四個核心部分係 CPU、ROM、RAM、I/O 埠。ROM 同 RAM 都係記憶體，I/O 埠先至接外界。",
+          "wrongTags": [
+            "mcu"
+          ],
+          "figure": "assets/mcu_core.png",
+          "answerType": "text",
+          "accepted": [
+            "CPU,ROM,RAM,I/O",
+            "CPU,ROM,RAM,IO",
+            "CPU,ROM,RAM,I／O",
+            "CPU、ROM、RAM、I/O",
+            "CPU，ROM，RAM，I/O",
+            "CPU、ROM、RAM、IO",
+            "CPU ROM RAM I/O",
+            "CPU ROM RAM IO",
+            "中央處理器,ROM,RAM,I/O",
+            "CPU,只讀記憶體,隨機存取記憶體,I/O",
+            "CPU,ROM,RAM,輸入輸出",
+            "CPU,ROM,RAM,輸入／輸出",
+            "CPU、ROM、RAM、輸入輸出埠"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "mcu-04",
+          "topic": "mcu",
+          "stemZh": "MCU 入面負責讀指令、做計算同跟程序做決定嘅係邊部分？（答：CPU 或 中央處理器）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "CPU",
+          "tolerance": 0.01,
+          "formulaHint": "引導：呢部分係「思考」，唔係儲存程序嗰種記憶體。",
+          "stepHint": "引導：英文縮寫三個字母，由記憶體讀取指令。",
+          "fullSolutionZh": "中央處理器（CPU）讀取指令、做計算，再跟程序做決定。",
+          "wrongTags": [
+            "mcu"
+          ],
+          "figure": "assets/mcu_core.png",
+          "answerType": "text",
+          "accepted": [
+            "CPU",
+            "cpu",
+            "中央處理器",
+            "中央處理單元",
+            "處理器"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "mcu-05",
+          "topic": "mcu",
+          "stemZh": "程序長期儲存、熄機都仲在嘅記憶體，叫 ROM 定 RAM？（答：ROM）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "ROM",
+          "tolerance": 0.01,
+          "formulaHint": "引導：邊種係長期記憶，邊種係臨時白板？",
+          "stepHint": "引導：只讀記憶體斷電後仍然保留程序。",
+          "fullSolutionZh": "ROM（只讀記憶體）長期儲存程序，熄機都仲在。RAM 先至會喺斷電後失去數據。",
+          "wrongTags": [
+            "mcu"
+          ],
+          "figure": "assets/mcu_memory.png",
+          "answerType": "text",
+          "accepted": [
+            "ROM",
+            "rom",
+            "只讀記憶體",
+            "唯讀記憶體",
+            "唯讀記憶"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "mcu-06",
+          "topic": "mcu",
+          "stemZh": "RAM 入面嘅臨時數據，斷電之後會點？（答：失去 或 消失）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "失去",
+          "tolerance": 0.01,
+          "formulaHint": "引導：RAM 係運算時嘅臨時筆記，定係永久教科書？",
+          "stepHint": "引導：電源一關，白板上面嘅數會留低定會冇晒？",
+          "fullSolutionZh": "RAM 只暫存運算中嘅數據。斷電之後，入面嘅數據會失去。",
+          "wrongTags": [
+            "mcu"
+          ],
+          "figure": "assets/mcu_memory.png",
+          "answerType": "text",
+          "accepted": [
+            "失去",
+            "消失",
+            "冇晒",
+            "會失去",
+            "會消失",
+            "失去數據",
+            "數據消失",
+            "揮發",
+            "清除",
+            "唔保留",
+            "不保留",
+            "會冇"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "mcu-07",
+          "topic": "mcu",
+          "stemZh": "I/O 埠係晶片上嘅腳位，主要連接邊兩類外界裝置？請依序答：感應器,致動器（或 輸入,輸出）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "感應器,致動器",
+          "tolerance": 0.01,
+          "formulaHint": "引導：一邊係讀環境，一邊係做動作。邊個係輸入？",
+          "stepHint": "引導：按鈕、LDR 屬輸入；LED、摩打、蜂鳴器屬輸出。",
+          "fullSolutionZh": "I/O 埠連接感應器（輸入）同致動器（輸出）。答「輸入,輸出」都可以。",
+          "wrongTags": [
+            "mcu"
+          ],
+          "figure": "assets/mcu_core.png",
+          "answerType": "text",
+          "accepted": [
+            "感應器,致動器",
+            "感應器、致動器",
+            "感應器，致動器",
+            "感測器,致動器",
+            "感測器,執行器",
+            "感應器,執行器",
+            "感應器,執行裝置",
+            "輸入,輸出",
+            "輸入、輸出",
+            "輸入，輸出",
+            "輸入,輸出裝置"
+          ],
+          "acceptMode": "exact"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "levelId": "bus",
+      "titleZh": "匯流排",
+      "order": 19,
+      "kind": "lesson",
+      "conceptZh": "CPU、記憶體同 I/O 埠要互相傳訊，靠一組叫匯流排（bus）嘅導線。\n可以當成晶片入面嘅公路，資訊沿住呢組線，喺各部分之間走。\n有三種主要匯流排。\n位址匯流排：CPU 用佢指出想存取嘅位置，例如某一格記憶體，或者某一個 I/O 埠。\n資料匯流排：真正運送數據，即係 0 同 1；可以由 CPU 去記憶體，亦可以由感應器去 CPU。\n控制匯流排：帶住 CPU 嘅指揮訊號，協調各部分，例如而家係讀取，定係寫入。\n記法：位址講「去邊度」，資料講「運咩」，控制講「而家讀定寫」。",
+      "demoZh": "例：CPU 要讀 ROM 某一格指令。\n位址匯流排先指出嗰一格嘅地址。\n控制匯流排發出「而家讀」嘅訊號。\n指令先經資料匯流排送返 CPU。",
+      "figure": "assets/mcu_bus.png",
+      "extraFigures": [
+        "assets/bus_roles.png"
+      ],
+      "unlockStars": 0,
+      "questions": [
+        {
+          "id": "bus-01",
+          "topic": "bus",
+          "stemZh": "CPU、記憶體同 I/O 埠之間傳訊，靠一組叫咩嘅導線？（答：匯流排 或 bus）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "匯流排",
+          "tolerance": 0.01,
+          "formulaHint": "引導：呢組線唔係用來直接驅動摩打嘅電源線。",
+          "stepHint": "引導：英文叫 bus，中文兩個字，專責喺晶片內部運資訊。",
+          "fullSolutionZh": "佢哋靠匯流排（bus）傳訊。匯流排係連接 CPU、記憶體同 I/O 嘅一組導線。",
+          "wrongTags": [
+            "bus"
+          ],
+          "figure": "assets/mcu_bus.png",
+          "answerType": "text",
+          "accepted": [
+            "匯流排",
+            "bus",
+            "Bus",
+            "BUS",
+            "總線",
+            "總綫",
+            "总线"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "bus-02",
+          "topic": "bus",
+          "stemZh": "三種匯流排請依序答：位址、資料、控制。（答：位址,資料,控制）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "位址,資料,控制",
+          "tolerance": 0.01,
+          "formulaHint": "引導：一條負責位置，一條負責 0 同 1，一條負責讀寫指揮。",
+          "stepHint": "引導：次序可以記成「去邊度、運咩、而家做咩」。",
+          "fullSolutionZh": "三種係位址匯流排、資料匯流排、控制匯流排。",
+          "wrongTags": [
+            "bus"
+          ],
+          "figure": "assets/mcu_bus.png",
+          "answerType": "text",
+          "accepted": [
+            "位址,資料,控制",
+            "位址、資料、控制",
+            "位址，資料，控制",
+            "地址,資料,控制",
+            "地址,數據,控制",
+            "位址,數據,控制",
+            "地址、資料、控制",
+            "位址匯流排,資料匯流排,控制匯流排",
+            "位址匯流排、資料匯流排、控制匯流排",
+            "address,data,control",
+            "Address,Data,Control"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "bus-03",
+          "topic": "bus",
+          "stemZh": "CPU 要指出「去邊一個記憶體位置或 I/O 埠」，用邊條匯流排？（答：位址匯流排）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "位址匯流排",
+          "tolerance": 0.01,
+          "formulaHint": "引導：呢條匯流排運嘅係位置，唔係數據本身。",
+          "stepHint": "引導：英文係 address bus。",
+          "fullSolutionZh": "位址匯流排用來指出要存取嘅位置，例如某一格記憶體或者某一個 I/O 埠。",
+          "wrongTags": [
+            "bus"
+          ],
+          "figure": "assets/bus_roles.png",
+          "answerType": "text",
+          "accepted": [
+            "位址匯流排",
+            "位址",
+            "地址匯流排",
+            "地址",
+            "address bus",
+            "address",
+            "Address bus"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "bus-04",
+          "topic": "bus",
+          "stemZh": "實際嘅 0 同 1 沿住邊條匯流排運送？（答：資料匯流排）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "資料匯流排",
+          "tolerance": 0.01,
+          "formulaHint": "引導：邊條先係「運載」數據本身，而唔係淨係報地址？",
+          "stepHint": "引導：英文係 data bus。",
+          "fullSolutionZh": "資料匯流排運送實際數據（0 同 1），可以係 CPU 與記憶體之間，亦可以係感應器到 CPU。",
+          "wrongTags": [
+            "bus"
+          ],
+          "figure": "assets/bus_roles.png",
+          "answerType": "text",
+          "accepted": [
+            "資料匯流排",
+            "資料",
+            "數據匯流排",
+            "數據",
+            "data bus",
+            "data",
+            "Data bus"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "bus-05",
+          "topic": "bus",
+          "stemZh": "「而家讀取」或「而家寫入」呢類指揮訊號，行邊條匯流排？（答：控制匯流排）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "控制匯流排",
+          "tolerance": 0.01,
+          "formulaHint": "引導：邊條負責協調，而唔係運載數據或者報地址？",
+          "stepHint": "引導：英文係 control bus。讀定寫，由佢講。",
+          "fullSolutionZh": "控制匯流排帶住 CPU 嘅指揮訊號，例如而家讀取定而家寫入，用嚟協調各部分。",
+          "wrongTags": [
+            "bus"
+          ],
+          "figure": "assets/bus_roles.png",
+          "answerType": "text",
+          "accepted": [
+            "控制匯流排",
+            "控制",
+            "control bus",
+            "control",
+            "Control bus"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "bus-06",
+          "topic": "bus",
+          "stemZh": "匯流排嘅工作係邊樣？（答：傳訊 或 傳送數據）唔好答成「直接供電俾摩打」。",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "傳訊",
+          "tolerance": 0.01,
+          "formulaHint": "引導：匯流排連接嘅係 CPU、記憶體同 I/O，運嘅係資訊。",
+          "stepHint": "引導：驅動摩打大電流係界面同晶體管嘅事，唔係匯流排本身。",
+          "fullSolutionZh": "匯流排用嚟喺 CPU、記憶體同 I/O 之間傳訊（地址、數據、控制訊號），唔係直接供電俾摩打。",
+          "wrongTags": [
+            "bus"
+          ],
+          "figure": "assets/mcu_bus.png",
+          "answerType": "text",
+          "accepted": [
+            "傳訊",
+            "傳送數據",
+            "傳送資料",
+            "傳數據",
+            "傳資料",
+            "傳遞資訊",
+            "傳遞信息",
+            "溝通",
+            "通訊",
+            "運送資訊",
+            "傳送資訊",
+            "傳輸數據",
+            "傳輸資料"
+          ],
+          "acceptMode": "exact"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "levelId": "soft-hard",
+      "titleZh": "軟件控制與硬接線",
+      "order": 20,
+      "kind": "lesson",
+      "conceptZh": "同一件控制工作，可以兩種做法。\n硬接線系統用邏輯門等獨立 IC，靠實物接線決定功能。想改，就要重新設計同重新接線。\n軟件控制系統用微控制器，功能由程序決定。想改序列或時間，改代碼再上載就得，唔使重做塊板。\n軟件控制嘅好處：靈活；可以做硬接線好難砌出嚟嘅複雜序列；一粒 MCU 可以頂替好多邏輯門 IC，產品更細、更平。\n軟件控制嘅代價：要識寫程序，或者用圖形化編程。\n硬接線嘅好處：工作好簡單、又要求極快嘅時候，專用電路有時更快，因為唔使逐句提取同執行指令。\n硬接線嘅代價：功能固定；任務一複雜，電路就快變得又大又難改。",
+      "demoZh": "例：交通燈順序。\n硬接線：用邏輯門同計時電路將紅、黃、綠嘅次序接死。改綠燈秒數就要改電路。\n軟件控制：MCU 行程序。改秒數只改程序再上載，硬件可以維持不變。",
+      "figure": "assets/soft_vs_hardwired.png",
+      "extraFigures": [
+        "assets/traffic_soft_hard.png"
+      ],
+      "unlockStars": 0,
+      "questions": [
+        {
+          "id": "sh-01",
+          "topic": "soft-hard",
+          "stemZh": "功能由實物接線決定，想改就要重新接電路。呢種叫軟件控制定硬接線？（答：硬接線）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "硬接線",
+          "tolerance": 0.01,
+          "formulaHint": "引導：功能係焊死喺線上面，定係寫喺程序入面？",
+          "stepHint": "引導：改一秒時間都要重新設計電路，就係邊種？",
+          "fullSolutionZh": "呢種叫硬接線系統。功能由實物接線決定，想改就要重新接線。",
+          "wrongTags": [
+            "soft-hard"
+          ],
+          "figure": "assets/traffic_soft_hard.png",
+          "answerType": "text",
+          "accepted": [
+            "硬接線",
+            "硬接線系統",
+            "硬件接線",
+            "硬體接線",
+            "hardwired",
+            "hard-wired"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "sh-02",
+          "topic": "soft-hard",
+          "stemZh": "用微控制器控制交通燈，改綠燈秒數只改程序再上載。呢種叫咩？（答：軟件控制）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "軟件控制",
+          "tolerance": 0.01,
+          "formulaHint": "引導：硬件可以唔改，改嘅係代碼。",
+          "stepHint": "引導：功能由程序決定，就唔係硬接線。",
+          "fullSolutionZh": "呢種叫軟件控制系統。功能由程序決定，改代碼再上載就可以，唔使重做塊板。",
+          "wrongTags": [
+            "soft-hard"
+          ],
+          "figure": "assets/traffic_soft_hard.png",
+          "answerType": "text",
+          "accepted": [
+            "軟件控制",
+            "軟件控制系統",
+            "軟體控制",
+            "程式控制",
+            "程序控制",
+            "software control"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "sh-03",
+          "topic": "soft-hard",
+          "stemZh": "軟件控制比起硬接線，一項明顯好處係咩？（答：更靈活 或 改程序就得 或 元件更少）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "更靈活",
+          "tolerance": 0.01,
+          "formulaHint": "引導：想改時間，係改線定係改代碼？",
+          "stepHint": "引導：一粒 MCU 可以頂替好多邏輯門，體積同複雜序列會點？",
+          "fullSolutionZh": "軟件控制更靈活：改程序就改到功能，唔使重做電路；亦可以做複雜序列，而且一粒 MCU 可以頂替好多邏輯門，產品更細、更平。答其中一項即可。",
+          "wrongTags": [
+            "soft-hard"
+          ],
+          "figure": "assets/traffic_soft_hard.png",
+          "answerType": "text",
+          "accepted": [
+            "更靈活",
+            "靈活",
+            "好靈活",
+            "改程序",
+            "改代碼",
+            "改程式",
+            "唔使改電路",
+            "不用改電路",
+            "元件更少",
+            "元件少",
+            "更細",
+            "更平",
+            "可以做複雜",
+            "複雜序列",
+            "重新上載",
+            "靈活性"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "sh-04",
+          "topic": "soft-hard",
+          "stemZh": "用軟件控制，要付出嘅代價係咩？（答：要編程 或 要識寫程序）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "要編程",
+          "tolerance": 0.01,
+          "formulaHint": "引導：功能由程序決定，咁設計者要識咩？",
+          "stepHint": "引導：可以寫代碼，或者用圖形化編程工具。",
+          "fullSolutionZh": "軟件控制要識寫程序，或者用圖形化編程。呢個係佢嘅主要代價。",
+          "wrongTags": [
+            "soft-hard"
+          ],
+          "figure": "assets/soft_vs_hardwired.png",
+          "answerType": "text",
+          "accepted": [
+            "要編程",
+            "要寫程序",
+            "要識寫程序",
+            "要寫程式",
+            "需要編程",
+            "需要寫程序",
+            "要識編程",
+            "要編程序",
+            "編程",
+            "寫程序",
+            "要會寫程式",
+            "需要程式設計"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "sh-05",
+          "topic": "soft-hard",
+          "stemZh": "工作好簡單、又要求極快嘅時候，硬接線有時有咩好處？（答：更快）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "更快",
+          "tolerance": 0.01,
+          "formulaHint": "引導：硬接線使唔使逐句提取同執行指令？",
+          "stepHint": "引導：極簡單又要極快，專用電路有時快過行程序。",
+          "fullSolutionZh": "極簡單又要求極快嘅工作，硬接線有時更快，因為唔使逐句提取同執行指令。",
+          "wrongTags": [
+            "soft-hard"
+          ],
+          "figure": "assets/soft_vs_hardwired.png",
+          "answerType": "text",
+          "accepted": [
+            "更快",
+            "較快",
+            "速度更快",
+            "反應更快",
+            "延遲更低",
+            "唔使執行指令",
+            "不用執行指令",
+            "速度快"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "sh-06",
+          "topic": "soft-hard",
+          "stemZh": "硬接線系統最大嘅限制係功能點樣？（答：固定 或 唔靈活）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "固定",
+          "tolerance": 0.01,
+          "formulaHint": "引導：想改功能，可唔可以只改一行程序？",
+          "stepHint": "引導：任務一複雜，電路會變得點？",
+          "fullSolutionZh": "硬接線嘅功能固定、唔靈活。想改就要重新設計同重新接線；任務一複雜，電路就又大又難改。",
+          "wrongTags": [
+            "soft-hard"
+          ],
+          "figure": "assets/traffic_soft_hard.png",
+          "answerType": "text",
+          "accepted": [
+            "固定",
+            "功能固定",
+            "唔靈活",
+            "不靈活",
+            "不靈活改變",
+            "難以更改",
+            "要改電路",
+            "要重新接線",
+            "唔容易改",
+            "不能輕易更改",
+            "永久性"
+          ],
+          "acceptMode": "exact"
+        }
+      ],
+      "locked": false
+    },
+    {
+      "levelId": "interface",
+      "titleZh": "界面技術",
+      "order": 21,
+      "kind": "lesson",
+      "conceptZh": "界面技術係將外界零件接到微控制器嘅 I/O 腳，等佢感測同控制現實世界。\n輸入靠感應器。按鈕送出開或關嘅數碼訊號；光敏電阻（LDR）探測光強，係模擬感應器；熱敏電阻探測溫度。\n輸出靠致動器。LED 可以亮或滅，蜂鳴器發聲，摩打轉動。\nMCU 腳位出到嘅電流好細。細摩打、繼電器要嘅電流，往往大過腳位可以安全供應。直接駁上去，可能燒壞微控制器。\n所以加一個簡單界面：用晶體管做電子開關。MCU 向基極送一個細訊號，晶體管再由獨立電源接通大好多嘅電流，去安全驅動負載。\n火警鐘可以跟輸入—處理—輸出（IPO）來理解。\n輸入：熱敏電阻探測熱。\n處理：MCU 讀取數值；程序講，如果溫度高過某個水平，就啟動輸出。\n輸出：開蜂鳴器，並令 LED 閃。\n輸入、處理、輸出，係大多數微控制器作品嘅骨幹。",
+      "demoZh": "例：LDR（輸入）→ MCU 或比較電路判斷（處理）→ LED／繼電器（輸出）。\n火警鐘：熱敏電阻 → MCU 判斷溫度 → 蜂鳴器同 LED。\n大電流負載經晶體管開關，由獨立電源供電，唔好直接由 MCU 腳位拉大電流。",
+      "figure": "assets/mcu_interface.png",
+      "extraFigures": [
+        "assets/interface_io.png",
+        "assets/fire_alarm_ipo.png",
+        "assets/ws_ipo_block.png",
+        "assets/transistor_switch.png"
+      ],
+      "unlockStars": 0,
+      "questions": [
+        {
+          "id": "if-01",
+          "topic": "interface",
+          "stemZh": "按鈕、光敏電阻（LDR）、熱敏電阻接到微控制器，通常做輸入定輸出？（答：輸入）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "輸入",
+          "tolerance": 0.01,
+          "formulaHint": "引導：呢幾件係探測環境，定係自己做出動作？",
+          "stepHint": "引導：探測到嘅訊號送入 MCU，就係感應器。",
+          "fullSolutionZh": "按鈕、LDR、熱敏電阻都係感應器，通常做輸入。按鈕送開或關；LDR 感光；熱敏電阻感溫度。",
+          "wrongTags": [
+            "interface"
+          ],
+          "figure": "assets/interface_io.png",
+          "answerType": "text",
+          "accepted": [
+            "輸入",
+            "輸入裝置",
+            "感應器",
+            "感測器",
+            "sensor",
+            "sensors"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "if-02",
+          "topic": "interface",
+          "stemZh": "LED、蜂鳴器、摩打喺界面入面通常扮演邊個角色？（答：輸出 或 致動器）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "輸出",
+          "tolerance": 0.01,
+          "formulaHint": "引導：佢哋係接收 MCU 訊號之後做出動作，定係探測環境？",
+          "stepHint": "引導：亮燈、發聲、轉動都係輸出側。",
+          "fullSolutionZh": "LED、蜂鳴器、摩打係致動器，通常做輸出：接收訊號之後亮燈、發聲或轉動。",
+          "wrongTags": [
+            "interface"
+          ],
+          "figure": "assets/interface_io.png",
+          "answerType": "text",
+          "accepted": [
+            "輸出",
+            "輸出裝置",
+            "致動器",
+            "執行器",
+            "執行裝置",
+            "actuator",
+            "actuators"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "if-03",
+          "topic": "interface",
+          "stemZh": "點解驅動細摩打有時要加晶體管，唔好直接由 MCU 腳位供電？（答：腳位電流有限 或 負載電流太大）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "腳位電流有限",
+          "tolerance": 0.01,
+          "formulaHint": "引導：MCU 腳位出到嘅電流，夠唔夠摩打用？",
+          "stepHint": "引導：直接駁大電流，可能燒壞邊粒晶片？晶體管喺度做電子開關。",
+          "fullSolutionZh": "MCU 腳位電流好細，細摩打或繼電器要嘅電流大過腳位可以安全供應。直接駁可能燒壞微控制器。晶體管用細基極訊號，控制獨立電源嘅大電流。",
+          "wrongTags": [
+            "interface"
+          ],
+          "figure": "assets/transistor_switch.png",
+          "answerType": "text",
+          "accepted": [
+            "腳位電流有限",
+            "電流有限",
+            "電流太大",
+            "負載電流太大",
+            "腳位唔夠電流",
+            "保護腳位",
+            "保護 MCU",
+            "防止燒壞",
+            "會燒壞",
+            "燒壞微控制器",
+            "MCU電流有限",
+            "微控制器電流有限",
+            "輸出電流不足",
+            "電流不足",
+            "細電流控制大電流",
+            "小電流控制大電流"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "if-04",
+          "topic": "interface",
+          "stemZh": "簡單火警鐘嘅輸入，常用邊種感應器探測熱？（答：熱敏電阻 或 溫度感應器）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "熱敏電阻",
+          "tolerance": 0.01,
+          "formulaHint": "引導：火警鐘要探測嘅係溫度上升，唔係光弱。",
+          "stepHint": "引導：第 2 課識過，靠溫度改變電阻值嘅係邊種零件？",
+          "fullSolutionZh": "輸入用熱敏電阻（溫度感應器）探測熱。溫度高過某個水平，程序先啟動輸出。",
+          "wrongTags": [
+            "interface"
+          ],
+          "figure": "assets/fire_alarm_ipo.png",
+          "answerType": "text",
+          "accepted": [
+            "熱敏電阻",
+            "熱敏電阻器",
+            "溫度感應器",
+            "溫度傳感器",
+            "感溫器",
+            "thermistor",
+            "溫度感測器"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "if-05",
+          "topic": "interface",
+          "stemZh": "火警鐘判斷溫度過高之後，輸出可以做邊樣？（答其中一個：蜂鳴器 或 LED）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "蜂鳴器",
+          "tolerance": 0.01,
+          "formulaHint": "引導：輸出要人聽得見，或者睇得見。",
+          "stepHint": "引導：發聲同閃燈，對應邊兩件致動器？",
+          "fullSolutionZh": "輸出可以開蜂鳴器，並令 LED 閃。答蜂鳴器或者 LED 都得。",
+          "wrongTags": [
+            "interface"
+          ],
+          "figure": "assets/fire_alarm_ipo.png",
+          "answerType": "text",
+          "accepted": [
+            "蜂鳴器",
+            "LED",
+            "led",
+            "發光二極管",
+            "閃燈",
+            "蜂鳴器同LED",
+            "蜂鳴器同 LED",
+            "蜂鳴器、LED",
+            "聲光",
+            "警報"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "if-06",
+          "topic": "interface",
+          "stemZh": "微控制器作品嘅基本模型係邊三步？請依序答：輸入、處理、輸出。（答：輸入,處理,輸出）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "輸入,處理,輸出",
+          "tolerance": 0.01,
+          "formulaHint": "引導：先感測，再判斷，最後先至執行。",
+          "stepHint": "引導：三個英文字母係 I、P、O。",
+          "fullSolutionZh": "基本模型係輸入—處理—輸出（IPO）：讀感應器、跟程序判斷、再驅動輸出。",
+          "wrongTags": [
+            "interface"
+          ],
+          "figure": "assets/fire_alarm_ipo.png",
+          "answerType": "text",
+          "accepted": [
+            "輸入,處理,輸出",
+            "輸入、處理、輸出",
+            "輸入，處理，輸出",
+            "輸入,處理,輸出",
+            "IPO",
+            "ipo",
+            "I-P-O",
+            "輸入-處理-輸出",
+            "輸入 處理 輸出",
+            "感測,判斷,執行",
+            "感測、決策、執行"
+          ],
+          "acceptMode": "exact"
+        }
+      ],
+      "locked": false
     }
   ],
   "figureBan": {
@@ -12698,8 +13721,165 @@
       "tips": [
         "今輪鎖住，下輪才開練習。"
       ]
+    },
+    "ic": {
+      "defs": [
+        {
+          "term": "集成電路 IC",
+          "zh": "好多微型元件（電阻器、晶體管、電容器等）一齊做喺同一塊矽晶片上，俗稱晶片。"
+        },
+        {
+          "term": "更細、更平、更可靠",
+          "zh": "體積細；大量生產所以成本低；外部接線少，所以較可靠。"
+        },
+        {
+          "term": "74 系列",
+          "zh": "邏輯門 IC，做 AND、OR、NOT 等邏輯運算。"
+        },
+        {
+          "term": "741",
+          "zh": "常見運算放大器，用來放大訊號。"
+        },
+        {
+          "term": "555",
+          "zh": "計時器 IC，可用來計時、產生脈衝、做振盪。"
+        },
+        {
+          "term": "可編程 IC",
+          "zh": "功能由程序決定，唔係出廠寫死。微控制器係最重要嘅一種。"
+        }
+      ],
+      "tips": [
+        "先問：呢粒 IC 功能係固定，定係可以由程序改？",
+        "74、741、555 各管邊類工作？唔好只記數字、唔記得用途。",
+        "更可靠唔係話晶片永遠唔壞，而係外部接線少咗。"
+      ]
+    },
+    "mcu": {
+      "defs": [
+        {
+          "term": "微控制器 MCU",
+          "zh": "將 CPU、ROM、RAM 同 I/O 埠做喺同一塊晶片上嘅可編程 IC，用嚟控制嵌入式系統。"
+        },
+        {
+          "term": "嵌入式系統",
+          "zh": "產品入面有電腦，但唔係通用電腦。例如微波爐、洗衣機、火警鐘。"
+        },
+        {
+          "term": "CPU",
+          "zh": "中央處理器：讀指令、計算、跟程序做決定。"
+        },
+        {
+          "term": "ROM",
+          "zh": "只讀記憶體：長期儲存程序，斷電仍保留。"
+        },
+        {
+          "term": "RAM",
+          "zh": "隨機存取記憶體：暫存運算數據，斷電即失去。"
+        },
+        {
+          "term": "I/O 埠",
+          "zh": "實體腳位。輸入接感應器，輸出驅動 LED、摩打、蜂鳴器等致動器。"
+        }
+      ],
+      "tips": [
+        "先分：邊部分負責想、邊部分負責記、邊部分負責同外界接觸？",
+        "ROM 同 RAM：斷電之後邊個仲在？",
+        "嵌入式系統唔等於一部可以自由做文書嘅桌上電腦。"
+      ]
+    },
+    "bus": {
+      "defs": [
+        {
+          "term": "匯流排 bus",
+          "zh": "連接 CPU、記憶體同 I/O 嘅一組導線，用來傳地址、數據同控制訊號。"
+        },
+        {
+          "term": "位址匯流排",
+          "zh": "指出要存取嘅位置（記憶體位置或 I/O 埠）。Address bus。"
+        },
+        {
+          "term": "資料匯流排",
+          "zh": "運送實際數據（0 同 1）。Data bus。"
+        },
+        {
+          "term": "控制匯流排",
+          "zh": "帶讀／寫等指揮訊號，協調各部分。Control bus。"
+        }
+      ],
+      "tips": [
+        "三條各管一件事：位置、數據、讀寫指揮。",
+        "見到「去邊個地址」就諗位址；見到 0 同 1 在走就諗資料；見到讀定寫就諗控制。",
+        "匯流排係傳訊，唔係直接供電俾摩打。"
+      ]
+    },
+    "soft-hard": {
+      "defs": [
+        {
+          "term": "硬接線",
+          "zh": "功能由實物接線決定。想改功能就要重新設計、重新接線。"
+        },
+        {
+          "term": "軟件控制",
+          "zh": "用微控制器，功能由程序決定。改程序再上載，就可以改行為。"
+        },
+        {
+          "term": "軟件控制好處",
+          "zh": "更靈活、可以做複雜序列、一粒 MCU 可以頂替好多邏輯門，產品更細更平。"
+        },
+        {
+          "term": "軟件控制代價",
+          "zh": "要識寫程序，或者用圖形化編程。"
+        },
+        {
+          "term": "硬接線好處",
+          "zh": "極簡單又要極快嘅工作，有時更快，因為唔使逐句執行指令。"
+        },
+        {
+          "term": "硬接線代價",
+          "zh": "功能固定；任務一複雜，電路就又大又難改。"
+        }
+      ],
+      "tips": [
+        "先問：改功能係改線，定係改程序？",
+        "軟件控制唔係「樣樣都更快」；極簡單又要極快，硬接線有時更快。",
+        "一粒 MCU 可以頂替好多邏輯門，所以產品可以更細。"
+      ]
+    },
+    "interface": {
+      "defs": [
+        {
+          "term": "界面",
+          "zh": "將感應器同致動器接到 MCU 嘅 I/O，等晶片同現實世界溝通。"
+        },
+        {
+          "term": "感應器",
+          "zh": "探測環境並送訊號入 MCU。例如按鈕、LDR、熱敏電阻。"
+        },
+        {
+          "term": "致動器",
+          "zh": "接收訊號並做出動作。例如 LED、蜂鳴器、摩打。"
+        },
+        {
+          "term": "晶體管作界面",
+          "zh": "腳位電流有限。用晶體管以細訊號控制大電流，先至安全驅動摩打等負載。"
+        },
+        {
+          "term": "IPO",
+          "zh": "輸入—處理—輸出。讀感應器、跟程序判斷、再驅動輸出。"
+        },
+        {
+          "term": "火警鐘例子",
+          "zh": "熱敏電阻（輸入）→ MCU 判斷溫度（處理）→ 蜂鳴器同 LED（輸出）。"
+        }
+      ],
+      "tips": [
+        "先分清：邊件係感測、邊件係決策、邊件係執行？",
+        "MCU 腳位只適合出細電流；大負載要經晶體管驅動。",
+        "火警鐘：熱係輸入，判斷係處理，聲同光係輸出。"
+      ]
     }
   },
   "uiNoteZh": "校本自製示意圖 · DAT。左目錄／中練習／右定義可摺疊。",
-  "istAlignZh": "對齊 DAT 選修電子今輪：成果 1／3／4／6 為主；色環／分流／LED／內阻保留後段；AC／晶體管已開放；IPO／op-amp 鎖住預留。"
+  "istAlignZh": "對齊 DAT 選修電子今輪：成果 1／3／4／6 為主；色環／分流／LED／內阻保留後段；AC／晶體管已開放；第 16 課 IPO／op-amp 仍然鎖住預留；第 17–21 課集成電路、微控制器、匯流排、軟件控制同界面技術已開放。"
 }
