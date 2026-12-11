@@ -1,5 +1,12 @@
 # CHANGELOG · 電學三欄
 
+## 2026-12-11 · 第 17–21 課：集成電路、微控制器及界面
+- 新增第 17–21 課：集成電路 IC（`ic`）、微控制器 MCU（`mcu`）、匯流排（`bus`）、軟件控制與硬接線（`soft-hard`）、界面技術（`interface`）。每課有教學說明同練習。
+- 第 16 課 `ipo-opamp` 維持鎖住、即將推出、冇題。第 1–15 課未改，包括第 15 課摩爾定律。
+- `questions.json` 同 `app.js` 內嵌 BANK 一齊更新。教學冇外連。
+- 預留圖（檔未齊就隱藏，唔顯示破圖）：`assets/card_ic.png`、`assets/mcu_core.png`、`assets/mcu_bus.png`、`assets/soft_vs_hardwired.png`、`assets/mcu_interface.png`。
+- 第 21 課額外用現有 `assets/ws_ipo_block.png`、`assets/transistor_switch.png`。
+
 ## 2026-12-09 · 第 15 課額外教學：摩爾定律
 - 電晶體作開關／驅動（`transistor`）右欄同中欄頂部加「教學：摩爾定律」：原題 11(a) 逐步思路同答案。
 - 原有開關概念同 8 題練習未改。`questions.json` 同 `app.js` 內嵌 BANK 一齊更新。
