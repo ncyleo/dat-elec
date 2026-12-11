@@ -12336,7 +12336,10 @@ const BANK = {
       "conceptZh": "集成電路（IC，俗稱晶片）係將好多微型電子元件，例如電阻器、晶體管、電容器，一齊做喺同一塊細小矽晶片上面。\n唔使逐粒零件焊上大電路板，成個電路已經縮埋喺一粒晶片入面。\n用 IC 嘅主要好處有三項：更細、更平、更可靠。\n更細：同一功能唔使佔成大塊板。\n更平：大量生產，成本低過逐粒零件再逐條線駁。\n更可靠：外部接線少咗，鬆脫同焊錯嘅機會都少咗。\n常見類型要識分。\n邏輯門 IC（例如 74 系列）做 AND、OR、NOT 等邏輯運算。\n運算放大器（例如 741）用來放大訊號。\n計時器 IC（例如 555）可用來計時、產生脈衝、做振盪。\n可編程 IC 嘅功能唔係出廠寫死，可以寫程序話俾佢知做咩；微控制器就係最重要嘅一種。",
       "demoZh": "例：要做邏輯判斷，搵 74 系列；要放大訊號，搵 741；要計時或出脈衝，搵 555。\n呢三類功能大致固定。\n若果想改洗衣程序或者改燈號秒數，就用可編程 IC，而唔係重焊成塊板。",
       "figure": "assets/card_ic.png",
-      "extraFigures": [],
+      "extraFigures": [
+        "assets/ic_discrete_vs_chip.png",
+        "assets/ic_types.png"
+      ],
       "unlockStars": 0,
       "questions": [
         {
@@ -12384,7 +12387,7 @@ const BANK = {
           "wrongTags": [
             "ic"
           ],
-          "figure": "assets/card_ic.png",
+          "figure": "assets/ic_discrete_vs_chip.png",
           "answerType": "text",
           "accepted": [
             "細,平,可靠",
@@ -12424,7 +12427,7 @@ const BANK = {
           "wrongTags": [
             "ic"
           ],
-          "figure": "assets/card_ic.png",
+          "figure": "assets/ic_types.png",
           "answerType": "text",
           "accepted": [
             "邏輯門",
@@ -12452,7 +12455,7 @@ const BANK = {
           "wrongTags": [
             "ic"
           ],
-          "figure": "assets/card_ic.png",
+          "figure": "assets/ic_types.png",
           "answerType": "text",
           "accepted": [
             "運算放大器",
@@ -12480,7 +12483,7 @@ const BANK = {
           "wrongTags": [
             "ic"
           ],
-          "figure": "assets/card_ic.png",
+          "figure": "assets/ic_types.png",
           "answerType": "text",
           "accepted": [
             "計時",
@@ -12512,7 +12515,7 @@ const BANK = {
           "wrongTags": [
             "ic"
           ],
-          "figure": "assets/card_ic.png",
+          "figure": "assets/ic_types.png",
           "answerType": "text",
           "accepted": [
             "可編程 IC",
@@ -12537,7 +12540,10 @@ const BANK = {
       "conceptZh": "微控制器（MCU）係一粒可編程集成電路，等於將一部細電腦做喺同一塊晶片上面。\n佢專門做嵌入式系統嘅腦：件產品入面有電腦，但唔係用來做文書或者上網嘅通用電腦。\n微波爐、洗衣機、冷氣機、電視、火警鐘都係嵌入式系統，由微控制器跟程序控制。\n一粒簡單 MCU 將運作要用嘅核心放喺同一塊晶片：CPU、ROM、RAM、I/O 埠。\n中央處理器（CPU）由記憶體讀取指令、做計算、跟程序做決定。\n只讀記憶體（ROM）長期儲存程序，熄機都仲在。\n隨機存取記憶體（RAM）暫存運算中嘅數據，熄機就冇晒。\nROM 同 RAM 都係記憶體，分別在斷電之後數據仲留唔留。\n輸入／輸出（I/O）埠係晶片上嘅實體腳位：接收感應器訊號，同埋發訊號去控制 LED、摩打、蜂鳴器。",
       "demoZh": "例：洗衣機入面嘅 MCU。\nROM 儲住浸、洗、過水、脫水嘅程序，熄機都唔會消失。\nRAM 暫記而家去到邊一步；斷電之後呢啲臨時數據會失去。\nCPU 逐句讀程序再做決定。\nI/O 埠讀水位同門開關，再驅動摩打同入水閥。",
       "figure": "assets/mcu_core.png",
-      "extraFigures": [],
+      "extraFigures": [
+        "assets/mcu_embedded.png",
+        "assets/mcu_memory.png"
+      ],
       "unlockStars": 0,
       "questions": [
         {
@@ -12585,7 +12591,7 @@ const BANK = {
           "wrongTags": [
             "mcu"
           ],
-          "figure": "assets/mcu_core.png",
+          "figure": "assets/mcu_embedded.png",
           "answerType": "text",
           "accepted": [
             "嵌入式系統",
@@ -12671,7 +12677,7 @@ const BANK = {
           "wrongTags": [
             "mcu"
           ],
-          "figure": "assets/mcu_core.png",
+          "figure": "assets/mcu_memory.png",
           "answerType": "text",
           "accepted": [
             "ROM",
@@ -12697,7 +12703,7 @@ const BANK = {
           "wrongTags": [
             "mcu"
           ],
-          "figure": "assets/mcu_core.png",
+          "figure": "assets/mcu_memory.png",
           "answerType": "text",
           "accepted": [
             "失去",
@@ -12758,7 +12764,9 @@ const BANK = {
       "conceptZh": "CPU、記憶體同 I/O 埠要互相傳訊，靠一組叫匯流排（bus）嘅導線。\n可以當成晶片入面嘅公路，資訊沿住呢組線，喺各部分之間走。\n有三種主要匯流排。\n位址匯流排：CPU 用佢指出想存取嘅位置，例如某一格記憶體，或者某一個 I/O 埠。\n資料匯流排：真正運送數據，即係 0 同 1；可以由 CPU 去記憶體，亦可以由感應器去 CPU。\n控制匯流排：帶住 CPU 嘅指揮訊號，協調各部分，例如而家係讀取，定係寫入。\n記法：位址講「去邊度」，資料講「運咩」，控制講「而家讀定寫」。",
       "demoZh": "例：CPU 要讀 ROM 某一格指令。\n位址匯流排先指出嗰一格嘅地址。\n控制匯流排發出「而家讀」嘅訊號。\n指令先經資料匯流排送返 CPU。",
       "figure": "assets/mcu_bus.png",
-      "extraFigures": [],
+      "extraFigures": [
+        "assets/bus_roles.png"
+      ],
       "unlockStars": 0,
       "questions": [
         {
@@ -12836,7 +12844,7 @@ const BANK = {
           "wrongTags": [
             "bus"
           ],
-          "figure": "assets/mcu_bus.png",
+          "figure": "assets/bus_roles.png",
           "answerType": "text",
           "accepted": [
             "位址匯流排",
@@ -12864,7 +12872,7 @@ const BANK = {
           "wrongTags": [
             "bus"
           ],
-          "figure": "assets/mcu_bus.png",
+          "figure": "assets/bus_roles.png",
           "answerType": "text",
           "accepted": [
             "資料匯流排",
@@ -12892,7 +12900,7 @@ const BANK = {
           "wrongTags": [
             "bus"
           ],
-          "figure": "assets/mcu_bus.png",
+          "figure": "assets/bus_roles.png",
           "answerType": "text",
           "accepted": [
             "控制匯流排",
@@ -12948,7 +12956,9 @@ const BANK = {
       "conceptZh": "同一件控制工作，可以兩種做法。\n硬接線系統用邏輯門等獨立 IC，靠實物接線決定功能。想改，就要重新設計同重新接線。\n軟件控制系統用微控制器，功能由程序決定。想改序列或時間，改代碼再上載就得，唔使重做塊板。\n軟件控制嘅好處：靈活；可以做硬接線好難砌出嚟嘅複雜序列；一粒 MCU 可以頂替好多邏輯門 IC，產品更細、更平。\n軟件控制嘅代價：要識寫程序，或者用圖形化編程。\n硬接線嘅好處：工作好簡單、又要求極快嘅時候，專用電路有時更快，因為唔使逐句提取同執行指令。\n硬接線嘅代價：功能固定；任務一複雜，電路就快變得又大又難改。",
       "demoZh": "例：交通燈順序。\n硬接線：用邏輯門同計時電路將紅、黃、綠嘅次序接死。改綠燈秒數就要改電路。\n軟件控制：MCU 行程序。改秒數只改程序再上載，硬件可以維持不變。",
       "figure": "assets/soft_vs_hardwired.png",
-      "extraFigures": [],
+      "extraFigures": [
+        "assets/traffic_soft_hard.png"
+      ],
       "unlockStars": 0,
       "questions": [
         {
@@ -12966,7 +12976,7 @@ const BANK = {
           "wrongTags": [
             "soft-hard"
           ],
-          "figure": "assets/soft_vs_hardwired.png",
+          "figure": "assets/traffic_soft_hard.png",
           "answerType": "text",
           "accepted": [
             "硬接線",
@@ -12993,7 +13003,7 @@ const BANK = {
           "wrongTags": [
             "soft-hard"
           ],
-          "figure": "assets/soft_vs_hardwired.png",
+          "figure": "assets/traffic_soft_hard.png",
           "answerType": "text",
           "accepted": [
             "軟件控制",
@@ -13020,7 +13030,7 @@ const BANK = {
           "wrongTags": [
             "soft-hard"
           ],
-          "figure": "assets/soft_vs_hardwired.png",
+          "figure": "assets/traffic_soft_hard.png",
           "answerType": "text",
           "accepted": [
             "更靈活",
@@ -13119,7 +13129,7 @@ const BANK = {
           "wrongTags": [
             "soft-hard"
           ],
-          "figure": "assets/soft_vs_hardwired.png",
+          "figure": "assets/traffic_soft_hard.png",
           "answerType": "text",
           "accepted": [
             "固定",
@@ -13148,6 +13158,8 @@ const BANK = {
       "demoZh": "例：LDR（輸入）→ MCU 或比較電路判斷（處理）→ LED／繼電器（輸出）。\n火警鐘：熱敏電阻 → MCU 判斷溫度 → 蜂鳴器同 LED。\n大電流負載經晶體管開關，由獨立電源供電，唔好直接由 MCU 腳位拉大電流。",
       "figure": "assets/mcu_interface.png",
       "extraFigures": [
+        "assets/interface_io.png",
+        "assets/fire_alarm_ipo.png",
         "assets/ws_ipo_block.png",
         "assets/transistor_switch.png"
       ],
@@ -13168,7 +13180,7 @@ const BANK = {
           "wrongTags": [
             "interface"
           ],
-          "figure": "assets/card_ldr.png",
+          "figure": "assets/interface_io.png",
           "answerType": "text",
           "accepted": [
             "輸入",
@@ -13195,7 +13207,7 @@ const BANK = {
           "wrongTags": [
             "interface"
           ],
-          "figure": "assets/card_led.png",
+          "figure": "assets/interface_io.png",
           "answerType": "text",
           "accepted": [
             "輸出",
@@ -13260,7 +13272,7 @@ const BANK = {
           "wrongTags": [
             "interface"
           ],
-          "figure": "assets/card_thermistor.png",
+          "figure": "assets/fire_alarm_ipo.png",
           "answerType": "text",
           "accepted": [
             "熱敏電阻",
@@ -13288,7 +13300,7 @@ const BANK = {
           "wrongTags": [
             "interface"
           ],
-          "figure": "assets/symbols/speaker_buzzer_mic.png",
+          "figure": "assets/fire_alarm_ipo.png",
           "answerType": "text",
           "accepted": [
             "蜂鳴器",
@@ -13319,7 +13331,7 @@ const BANK = {
           "wrongTags": [
             "interface"
           ],
-          "figure": "assets/ws_ipo_block.png",
+          "figure": "assets/fire_alarm_ipo.png",
           "answerType": "text",
           "accepted": [
             "輸入,處理,輸出",

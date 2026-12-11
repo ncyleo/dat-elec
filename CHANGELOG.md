@@ -4,8 +4,9 @@
 - 新增第 17–21 課：集成電路 IC（`ic`）、微控制器 MCU（`mcu`）、匯流排（`bus`）、軟件控制與硬接線（`soft-hard`）、界面技術（`interface`）。每課有教學說明同練習。
 - 第 16 課 `ipo-opamp` 維持鎖住、即將推出、冇題。第 1–15 課未改，包括第 15 課摩爾定律。
 - `questions.json` 同 `app.js` 內嵌 BANK 一齊更新。教學冇外連。
-- 五張教學圖已放入：`assets/card_ic.png`、`assets/mcu_core.png`、`assets/mcu_bus.png`、`assets/soft_vs_hardwired.png`、`assets/mcu_interface.png`。檔案未齊時會隱藏，唔顯示破圖。
-- 第 21 課額外用現有 `assets/ws_ipo_block.png`、`assets/transistor_switch.png`。
+- 五張總覽圖已放入：`assets/card_ic.png`、`assets/mcu_core.png`、`assets/mcu_bus.png`、`assets/soft_vs_hardwired.png`、`assets/mcu_interface.png`。檔案未齊時會隱藏，唔顯示破圖。
+- 右欄再加八張：`ic_discrete_vs_chip.png`、`ic_types.png`、`mcu_embedded.png`、`mcu_memory.png`、`bus_roles.png`、`traffic_soft_hard.png`、`interface_io.png`、`fire_alarm_ipo.png`。練習題改配對應嘅圖，唔再每題重複同一張總覽。
+- 第 21 課仍然保留 `assets/ws_ipo_block.png`、`assets/transistor_switch.png`。
 
 ## 2026-12-09 · 第 15 課額外教學：摩爾定律
 - 電晶體作開關／驅動（`transistor`）右欄同中欄頂部加「教學：摩爾定律」：原題 11(a) 逐步思路同答案。
