@@ -1,8 +1,14 @@
 # CHANGELOG · 電學三欄
 
+## 2026-12-11 · 第 16 課：系統 IPO 與運算放大器
+- 開放第 16 課 `ipo-opamp`（系統 IPO 與運算放大器）：kind 改 lesson、locked=false、自由選。課文講 IPO、理想運算放大器（虛短／虛斷）、反相、非反相同比較器，加 10 題練習。
+- 題庫 version 3 → 4。`questions.json` 同 `app.js` 內嵌 BANK 一齊更新。
+- 主圖 `assets/ws_ipo_block.png`。三張運算放大器圖：`ws_opamp_inv.png`（替換舊圖，分母不再壓住說明）、`ws_opamp_noninv.png`、`ws_opamp_comp.png`。
+- 第 1–15 課同第 17–21 課題目同圖未改。第 21 課仍然用 `ws_ipo_block.png` 同 `transistor_switch.png`，冇用反相圖。教學冇外連。
+
 ## 2026-12-11 · 第 17–21 課：集成電路、微控制器及界面
 - 新增第 17–21 課：集成電路 IC（`ic`）、微控制器 MCU（`mcu`）、匯流排（`bus`）、軟件控制與硬接線（`soft-hard`）、界面技術（`interface`）。每課有教學說明同練習。
-- 第 16 課 `ipo-opamp` 維持鎖住、即將推出、冇題。第 1–15 課未改，包括第 15 課摩爾定律。
+- 第 1–15 課未改，包括第 15 課摩爾定律。
 - `questions.json` 同 `app.js` 內嵌 BANK 一齊更新。教學冇外連。
 - 五張總覽圖已放入：`assets/card_ic.png`、`assets/mcu_core.png`、`assets/mcu_bus.png`、`assets/soft_vs_hardwired.png`、`assets/mcu_interface.png`。檔案未齊時會隱藏，唔顯示破圖。
 - 右欄再加八張：`ic_discrete_vs_chip.png`、`ic_types.png`、`mcu_embedded.png`、`mcu_memory.png`、`bus_roles.png`、`traffic_soft_hard.png`、`interface_io.png`、`fire_alarm_ipo.png`。練習題改配對應嘅圖，唔再每題重複同一張總覽。

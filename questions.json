@@ -1,7 +1,7 @@
 {
-  "version": 3,
+  "version": 4,
   "subject": "DAT-electricity",
-  "titleZh": "電學自學：基本概念・零件・歐姆・功率・分壓・AC／電晶體・IC／MCU",
+  "titleZh": "電學自學：基本概念・零件・歐姆・功率・分壓・AC／電晶體・IPO／op-amp・IC／MCU",
   "levels": [
     {
       "levelId": "ohm-intro",
@@ -12316,16 +12316,400 @@
     },
     {
       "levelId": "ipo-opamp",
-      "titleZh": "系統 IPO 與運算放大器（即將推出）",
+      "titleZh": "系統 IPO 與運算放大器",
       "order": 16,
-      "kind": "locked",
-      "conceptZh": "（下輪預留｜鎖住）系統 IPO：輸入—處理—輸出。\n理想運算放大器（op-amp）：極高增益、虛短／虛斷等理想假設。\n常見接法一句：反相放大器、非反相放大器；比較器把模擬量變數碼判斷。\n今輪未開放練習；請先完成前面歐姆／零件／功率／分壓／AC·DC／晶體管。",
-      "demoZh": "下輪才開題；今輪只預留章節位。",
-      "figure": null,
-      "extraFigures": [],
+      "kind": "lesson",
+      "conceptZh": "一個電子系統可以拆成三截：輸入（Input）→ 處理（Process）→ 輸出（Output），簡稱 IPO。\n用標註方塊分清邊一截係感測、邊一截係決策、邊一截係執行。\n輸入負責感測，例如開關、光敏電阻（LDR）、熱敏電阻。\n處理負責決策，例如放大器、比較器、電晶體開關、微控制器。\n輸出負責執行，例如 LED、繼電器、摩打、蜂鳴器。\n光控例子：LDR（輸入）→ 比較器／電晶體開關（處理）→ LED／繼電器（輸出）。\n理想運算放大器（op-amp）增益極高。\n虛短：兩個輸入端電壓近似相等，寫成 V+≈V−。\n虛斷：輸入端電流近似 0。\n反相接法：Vin 經 Rin 接到 − 端，+ 端接地，回授電阻 Rf 由輸出回到 − 端。\nVout＝−{{frac:Rf|Rin}}Vin。負號表示輸出同輸入反相。\n非反相接法：Vin 接到 + 端；− 端經 Rg 接地，Rf 由輸出回授到 − 端。\n增益 Av＝1＋{{frac:Rf|Rg}}，所以增益大於或等於 1。\nVout＝(1＋{{frac:Rf|Rg}})Vin。輸出同輸入同相。\n比較器比較兩個電壓，輸出會去到高或低，唔係放大波形。\n光控開關：LDR 分壓接到比較器嘅 + 端，參考電壓接到 − 端，輸出經限流電阻驅動 LED。\n分壓電壓高過參考電壓 → 輸出高，LED 亮。\n分壓電壓低過參考電壓 → 輸出低，LED 熄。\n呢條鏈亦係 IPO：LDR 分壓（輸入）→ 比較器（處理）→ LED（輸出）。\n今關唔做偏置設計、穩定性推導、飽和電壓表、套件步驟同腳位。",
+      "demoZh": "例：LDR（輸入）→ 比較器（處理）→ LED／繼電器（輸出）。\n反相示範：Rin＝5 kΩ，Rf＝10 kΩ，Vin＝2 V。\nVout＝−{{frac:Rf|Rin}}Vin＝−{{frac:10|5}}×2＝−4 V。\n非反相示範：Rg＝5 kΩ，Rf＝15 kΩ。\nAv＝1＋{{frac:Rf|Rg}}＝1＋{{frac:15|5}}＝4。\n比較器光控：分壓高過參考就輸出高、LED 亮；低過參考就輸出低、LED 熄。",
+      "figure": "assets/ws_ipo_block.png",
+      "extraFigures": [
+        "assets/ws_opamp_inv.png",
+        "assets/ws_opamp_noninv.png",
+        "assets/ws_opamp_comp.png"
+      ],
       "unlockStars": 0,
-      "questions": [],
-      "locked": true
+      "questions": [
+        {
+          "id": "ipo-01",
+          "topic": "ipo-opamp",
+          "stemZh": "光控例子入面，LDR（光敏電阻）屬於 IPO 邊一部分？（答：輸入）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "輸入",
+          "tolerance": 0.01,
+          "formulaHint": "引導：LDR 係探測光線，定係自己發光？",
+          "stepHint": "引導：感測環境嘅零件，放喺輸入、處理，定輸出？",
+          "fullSolutionZh": "LDR（光敏電阻）探測光強，屬於輸入（Input）。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_ipo_block.png",
+          "answerType": "text",
+          "accepted": [
+            "輸入",
+            "輸入部分",
+            "輸入端",
+            "Input",
+            "input",
+            "感測",
+            "傳感器",
+            "感應器",
+            "感測器",
+            "傳感器輸入",
+            "輸入(Input)",
+            "輸入（Input）",
+            "輸入(input)"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ipo-02",
+          "topic": "ipo-opamp",
+          "stemZh": "同一例子，LED 或繼電器屬於 IPO 邊一部分？（答：輸出）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "輸出",
+          "tolerance": 0.01,
+          "formulaHint": "引導：LED 同繼電器係感測環境，定係做出動作？",
+          "stepHint": "引導：亮燈、吸合接點，屬於執行邊一截？",
+          "fullSolutionZh": "LED 同繼電器係負載，負責執行，屬於輸出（Output）。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_ipo_block.png",
+          "answerType": "text",
+          "accepted": [
+            "輸出",
+            "輸出部分",
+            "輸出端",
+            "Output",
+            "output",
+            "負載",
+            "執行",
+            "致動器",
+            "執行器",
+            "輸出裝置",
+            "輸出(Output)",
+            "輸出（Output）"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ipo-03",
+          "topic": "ipo-opamp",
+          "stemZh": "理想運算放大器嘅「虛短」係指咩？（答：V+≈V−，或兩個輸入端電壓近似相等）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "V+≈V−",
+          "tolerance": 0.01,
+          "formulaHint": "引導：虛短講緊兩個輸入端嘅電壓，定係輸入電流？",
+          "stepHint": "引導：正端同負端，理想情況下電壓近唔近？",
+          "fullSolutionZh": "虛短：V+≈V−，即兩個輸入端電壓近似相等。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_opamp_inv.png",
+          "answerType": "text",
+          "accepted": [
+            "V+≈V−",
+            "V+≈V-",
+            "V＋≈V－",
+            "V+≈V－",
+            "V+=V−",
+            "V+=V-",
+            "V+ = V-",
+            "V+＝V−",
+            "V+＝V-",
+            "V+約等於V−",
+            "V+約等於V-",
+            "兩個輸入端電壓近似相等",
+            "兩輸入端電壓近似相等",
+            "兩個輸入端電壓大約相等",
+            "兩輸入端電壓大約相等",
+            "輸入端電壓近似相等",
+            "兩端電壓近似相等",
+            "兩輸入電壓近似相等",
+            "兩個輸入電壓近似相等",
+            "正負輸入端電壓近似相等",
+            "兩輸入端電位近似相等",
+            "兩輸入端電壓差約為0",
+            "兩輸入端電壓差約為零",
+            "輸入電壓差約為0",
+            "輸入電壓差約為零",
+            "V+同V−近似相等",
+            "V+同V-近似相等",
+            "V+同V−約相等",
+            "正端同負端電壓近似相等"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ipo-04",
+          "topic": "ipo-opamp",
+          "stemZh": "理想運算放大器嘅「虛斷」係指咩？（答：輸入端電流≈0）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "輸入端電流≈0",
+          "tolerance": 0.01,
+          "formulaHint": "引導：虛斷講緊電流，定係兩個輸入端嘅電壓？",
+          "stepHint": "引導：理想 op-amp 輸入端嘅電流，可以點樣處理？",
+          "fullSolutionZh": "虛斷：輸入端電流近似 0。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_opamp_inv.png",
+          "answerType": "text",
+          "accepted": [
+            "輸入端電流≈0",
+            "輸入電流≈0",
+            "輸入端電流近似0",
+            "輸入電流近似0",
+            "輸入端電流約為0",
+            "輸入電流約為0",
+            "輸入端電流約為零",
+            "輸入電流約為零",
+            "輸入端電流為0",
+            "輸入電流為0",
+            "輸入電流=0",
+            "輸入端電流=0",
+            "輸入電流≈零",
+            "輸入端電流≈零",
+            "輸入電流接近0",
+            "輸入端電流接近0",
+            "輸入電流接近零",
+            "沒有輸入電流",
+            "無輸入電流",
+            "輸入電流可以忽略",
+            "輸入端電流可以忽略",
+            "兩輸入端電流近似0",
+            "兩輸入端電流≈0",
+            "I≈0",
+            "I+≈0",
+            "I−≈0",
+            "I-≈0",
+            "電流≈0",
+            "電流近似0",
+            "電流約為0",
+            "≈0",
+            "約為0",
+            "0",
+            "零"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ipo-05",
+          "topic": "ipo-opamp",
+          "stemZh": "反相放大器：Vin 經 Rin 接到邊一個輸入端？（答：− 端／反相端）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "−",
+          "tolerance": 0.01,
+          "formulaHint": "引導：反相個名，係接到標住 + 嗰端，定係標住 − 嗰端？",
+          "stepHint": "引導：回授 Rf 亦係回到呢一端；另一端接地。",
+          "fullSolutionZh": "Vin 經 Rin 接到反相輸入端（−）。+ 端接地。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_opamp_inv.png",
+          "answerType": "text",
+          "accepted": [
+            "−",
+            "-",
+            "－",
+            "–",
+            "負",
+            "負端",
+            "−端",
+            "-端",
+            "－端",
+            "–端",
+            "反相",
+            "反相端",
+            "反相輸入",
+            "反相輸入端",
+            "倒相",
+            "倒相端",
+            "倒相輸入",
+            "倒相輸入端",
+            "負輸入",
+            "負輸入端",
+            "inverting",
+            "inverting input",
+            "反相腳",
+            "−輸入",
+            "-輸入",
+            "−輸入端",
+            "-輸入端"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ipo-06",
+          "topic": "ipo-opamp",
+          "stemZh": "反相放大器：Rin＝10 kΩ，Rf＝20 kΩ，Vin＝1 V。用 Vout＝−{{frac:Rf|Rin}}Vin 求 Vout（只填數字，單位 V）。",
+          "given": {
+            "Rin": "10 kΩ",
+            "Rf": "20 kΩ",
+            "Vin": "1 V"
+          },
+          "unknown": "Vout",
+          "unit": "V",
+          "answer": -2,
+          "tolerance": 0.02,
+          "formulaHint": "引導：用 Vout＝−{{frac:Rf|Rin}}Vin。先算 Rf 除以 Rin，再乘 Vin。",
+          "stepHint": "引導：兩個電阻都係 kΩ，相除時單位會消掉。公式前面嘅負號要保留。",
+          "fullSolutionZh": "Vout＝−{{frac:Rf|Rin}}Vin＝−{{frac:20|10}}×1＝−2。\n答：Vout＝−2 V。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_opamp_inv.png",
+          "answerType": null
+        },
+        {
+          "id": "ipo-07",
+          "topic": "ipo-opamp",
+          "stemZh": "非反相放大器：訊號 Vin 接到邊一個輸入端？（答：+ 端／非反相端）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "+",
+          "tolerance": 0.01,
+          "formulaHint": "引導：非反相，訊號同輸出方向相同，接到標住邊個符號嗰端？",
+          "stepHint": "引導：唔係經 Rin 入 − 嗰種接法。− 端經 Rg 去接地。",
+          "fullSolutionZh": "非反相：Vin 接到 + 端（非反相輸入端）。− 端經 Rg 接地，Rf 由輸出回授到 − 端。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_opamp_noninv.png",
+          "answerType": "text",
+          "accepted": [
+            "+",
+            "＋",
+            "正",
+            "正端",
+            "+端",
+            "＋端",
+            "非反相",
+            "非反相端",
+            "非反相輸入",
+            "非反相輸入端",
+            "同相",
+            "同相端",
+            "同相輸入",
+            "同相輸入端",
+            "正輸入",
+            "正輸入端",
+            "+輸入",
+            "＋輸入",
+            "+輸入端",
+            "＋輸入端",
+            "non-inverting",
+            "noninverting",
+            "non inverting",
+            "non-inverting input"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ipo-08",
+          "topic": "ipo-opamp",
+          "stemZh": "非反相放大器：Rg＝10 kΩ，Rf＝20 kΩ。用 Av＝1＋{{frac:Rf|Rg}} 求電壓增益（只填純數字）。",
+          "given": {
+            "Rg": "10 kΩ",
+            "Rf": "20 kΩ"
+          },
+          "unknown": "Av",
+          "unit": "—",
+          "answer": 3,
+          "tolerance": 0.02,
+          "formulaHint": "引導：用 Av＝1＋{{frac:Rf|Rg}}。先算分數，再加 1。",
+          "stepHint": "引導：兩個電阻單位相同，相除後係純數字。唔好漏咗加 1。",
+          "fullSolutionZh": "Av＝1＋{{frac:Rf|Rg}}＝1＋{{frac:20|10}}＝1＋2＝3。\n答：增益＝3。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_opamp_noninv.png",
+          "answerType": null
+        },
+        {
+          "id": "ipo-09",
+          "topic": "ipo-opamp",
+          "stemZh": "比較器主要用來做咩？（答：比較兩個電壓，輸出高或低；亦可用來做光控開關）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "比較兩個電壓",
+          "tolerance": 0.01,
+          "formulaHint": "引導：比較器係放大一個平滑波形，定係判兩個電壓邊個大？",
+          "stepHint": "引導：輸出會去到高或低。LDR 分壓可以同參考電壓比。",
+          "fullSolutionZh": "比較器比較兩個電壓，輸出去到高或低。光控開關：LDR 分壓接 +，參考電壓接 −；分壓高過參考就輸出高、LED 亮，低過參考就輸出低、LED 熄。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_opamp_comp.png",
+          "answerType": "text",
+          "accepted": [
+            "比較兩個電壓",
+            "比較兩電壓",
+            "比較兩個電壓輸出高或低",
+            "比較兩個電壓，輸出高或低",
+            "比較兩個電壓,輸出高或低",
+            "比較兩個電壓、輸出高或低",
+            "比較電壓",
+            "電壓比較",
+            "輸出高或低",
+            "輸出高低",
+            "高或低",
+            "飽和高或低",
+            "輸出飽和高或低",
+            "光控開關",
+            "光控",
+            "光控電路",
+            "比較兩個電壓做光控",
+            "比較電壓輸出高低",
+            "comparator",
+            "compare two voltages"
+          ],
+          "acceptMode": "exact"
+        },
+        {
+          "id": "ipo-10",
+          "topic": "ipo-opamp",
+          "stemZh": "光控開關：LDR 分壓 → 比較器 → LED。比較器屬於 IPO 邊一部分？（答：處理）",
+          "given": {},
+          "unknown": "—",
+          "unit": "—",
+          "answer": "處理",
+          "tolerance": 0.01,
+          "formulaHint": "引導：LDR 分壓係感測，LED 係執行，中間負責判斷嘅係邊截？",
+          "stepHint": "引導：比較器做決策，唔係感測，亦唔係負載本身。",
+          "fullSolutionZh": "比較器屬於處理（Process）。成條鏈：LDR 分壓（輸入）→ 比較器（處理）→ LED（輸出）。",
+          "wrongTags": [
+            "ipo-opamp"
+          ],
+          "figure": "assets/ws_opamp_comp.png",
+          "answerType": "text",
+          "accepted": [
+            "處理",
+            "處理部分",
+            "處理器",
+            "Process",
+            "process",
+            "決策",
+            "判斷",
+            "處理（Process）",
+            "處理(Process)"
+          ],
+          "acceptMode": "exact"
+        }
+      ],
+      "locked": false
     },
     {
       "levelId": "ic",
@@ -13707,19 +14091,35 @@
       "defs": [
         {
           "term": "IPO",
-          "zh": "輸入—處理—輸出系統架構。"
+          "zh": "輸入 → 處理 → 輸出。先分清感測、決策、執行。"
         },
         {
-          "term": "理想 op-amp",
-          "zh": "理想運算放大器假設（極高增益等）；反相／非反相係常見接法。"
+          "term": "虛短",
+          "zh": "理想運算放大器增益極高，兩個輸入端電壓近似相等：V+≈V−。"
+        },
+        {
+          "term": "虛斷",
+          "zh": "理想運算放大器輸入端電流近似 0。"
+        },
+        {
+          "term": "反相放大器",
+          "zh": "Vin 經 Rin 入 − 端，+ 端接地，Rf 由輸出回授到 −。Vout＝−{{frac:Rf|Rin}}Vin。負號表示輸出同輸入反相。"
+        },
+        {
+          "term": "非反相放大器",
+          "zh": "Vin 入 + 端，− 端經 Rg 接地，Rf 回授到 −。Av＝1＋{{frac:Rf|Rg}}。Vout＝(1＋{{frac:Rf|Rg}})Vin。輸出同輸入同相，增益大於或等於 1。"
         },
         {
           "term": "比較器",
-          "zh": "把模擬電壓同參考比較，輸出近似數碼高低。"
+          "zh": "比較兩個電壓，輸出高或低。光控：LDR 分壓接 +，參考電壓接 −，輸出經限流電阻到 LED。分壓高過參考 → 輸出高，LED 亮。"
         }
       ],
       "tips": [
-        "今輪鎖住，下輪才開練習。"
+        "先分清邊啲係感測、邊啲係決策、邊啲係執行。",
+        "虛短講電壓（V+≈V−），虛斷講電流（輸入電流≈0）。",
+        "反相公式有負號；非反相增益記得喺分數後面加 1。",
+        "比較器光控：分壓接 +，參考接 −。高過參考就輸出高。",
+        "提示唔會直接講出本題數字答案——自己代入 Rf、Rin 或 Rg。"
       ]
     },
     "ic": {
@@ -13881,5 +14281,5 @@
     }
   },
   "uiNoteZh": "校本自製示意圖 · DAT。左目錄／中練習／右定義可摺疊。",
-  "istAlignZh": "對齊 DAT 選修電子今輪：成果 1／3／4／6 為主；色環／分流／LED／內阻保留後段；AC／晶體管已開放；第 16 課 IPO／op-amp 仍然鎖住預留；第 17–21 課集成電路、微控制器、匯流排、軟件控制同界面技術已開放。"
+  "istAlignZh": "對齊 DAT 選修電子今輪：成果 1／3／4／6 為主；色環／分流／LED／內阻保留後段；AC／晶體管已開放；第 16 課系統 IPO 與運算放大器已開放；第 17–21 課集成電路、微控制器、匯流排、軟件控制同界面技術已開放。"
 }
